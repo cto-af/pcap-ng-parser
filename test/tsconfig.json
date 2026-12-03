@@ -1,0 +1,9 @@
+{
+  "include": ["**/*.ts"],
+  "extends": ["../tsconfig.json"],
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": true,
+    "allowImportingTsExtensions": true
+  }
+}
