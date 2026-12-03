@@ -1,14 +1,16 @@
 
 # Overview
+
 @cto.af/pcap-ng-parser is a stream-based module to decode, print and analyze
 network traffic packets. With this module, you can read from an existing
 .pcap or .pcapng file or connect it to an active stream.
 
 Implements:
+
 - [draft-ietf-opsawg-pcap-06](https://www.ietf.org/archive/id/draft-ietf-opsawg-pcap-06.html)
 - [draft-ietf-opsawg-pcapng-04](https://www.ietf.org/archive/id/draft-ietf-opsawg-pcapng-04.html)
 
-# Installation
+## Installation
 
 This module is available through the [npm registry](https://www.npmjs.com/).
 
@@ -16,13 +18,14 @@ This module is available through the [npm registry](https://www.npmjs.com/).
 $ npm install @cto.af/pcap-ng-parser
 ```
 
-# Usage
+## Usage
 
 Note that the package on its own should work just fine in any modern JS
 runtime (including browsers).  However, reading from a file requires some
 runtime-dependent code.
 
-## Via .pcapng File for Node.js
+### Via .pcapng File for Node.js
+
 Here is a quick example of how to log out packets to the console from a valid .pcapng file named `myfile.pcapng`.
 
 ```javascript
@@ -44,7 +47,7 @@ file.readableWebStream().pipeTo(parser);
 In the example above, we create a new ReadableStream from our file and pipe to
 the instance `parser` which will cause various events to fire.
 
-## Via .pcapng file in Deno
+### Via .pcapng file in Deno
 
 ```js
 import {PCAPNGParser} from '@cto.af/pcap-ng-parser';
@@ -59,7 +62,7 @@ const f = await Deno.open('examples/res/myfile.pcapng');
 f.readable.pipeTo(pcapNgParser);
 ```
 
-## Via .pcapng file in Bun
+### Via .pcapng file in Bun
 
 ```js
 import {PCAPNGParser} from './src/index.ts';
@@ -77,7 +80,7 @@ const f = Bun.file('examples/res/myfile.pcapng');
 f.stream().pipeTo(pcapNgParser);
 ```
 
-## Via TCPDump in Node.JS
+### Via TCPDump in Node.JS
 
 You can also pipe from TCPDump using `process.stdin` for a command line interaction.
 
@@ -113,7 +116,7 @@ It allows you to read from a sample capture file (the default), a file (if you
 specify a file name on the command line), or stdin (if you specify "-" as the
 input file).
 
-# Class PCAPNGParser
+## Class PCAPNGParser
 
 PCAPNGParser is an extension of the [stream.Transform
 class](https://nodejs.org/api/stream.html#stream_class_stream_transform). The
@@ -131,17 +134,17 @@ PCAPNGParser class fires the following events:
 See the full [API documentation](https://cto-af.github.io/pcap-ng-parser/) for
 the types of the event parameters.
 
-# Contribution
+## Contribution
 
 Refer to the the [Contribution Guide](/docs/CONTRIBUTING.md) for details on how to contribute.
 
-# License
+## License
 
 This module is covered under the BSD-3 Open Software License. Review the [License Documention](/docs/LICENSE.md) for more information.
 
-# Provenance
+## Provenance
 
-This code was forked from https://github.com/CollinearGroup/pcap-ng-parser due
+This code was forked from [pcap-ng-parser](https://github.com/CollinearGroup/pcap-ng-parser) due
 to lack of maintenance.  To simplify matters, copyright remains with the
 original authors, including all changes made in this repository.  If the
 original authors contact me (easiest would be to file an issue here), all of

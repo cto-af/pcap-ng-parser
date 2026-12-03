@@ -123,8 +123,10 @@ A1B2C3D4 0002 0004 00000000 00000000 0000FFFF 0000FFFF`, {}, {
   0009 0001 05 000000
   000E 0008 0000000010000000
 `),
-        hexBlock(ENHANCED_PACKET,
-          '00000000 00000001 00000000 00000000 00000000'),
+        hexBlock(
+          ENHANCED_PACKET,
+          '00000000 00000001 00000000 00000000 00000000'
+        ),
       ], {
         dataTests(pkt) {
           assert.deepEqual(pkt.timestamp, new Date(268478405672));
@@ -669,12 +671,18 @@ A1B2C3D4 0002 0004 00000000 00000000 0000FFFF 0000FFFF`, {}, {
       for (const buf of [
         hexBlock(SECTION_HEADER, '1A2B3C4D 0001 0000 FFFFFFFFFFFFFFFF'),
         hexBlock(INTERFACE_DESCRIPTION, '0001 0000 0000FFFF'),
-        hexBlock(ENHANCED_PACKET,
-          '00000000 00000001 00000000 00000000 00000000'),
-        hexBlock(ENHANCED_PACKET,
-          '00000000 00000001 00000000 00000000 00000000'),
-        hexBlock(ENHANCED_PACKET,
-          '00000001 00000001 00000000 00000000 00000000'),
+        hexBlock(
+          ENHANCED_PACKET,
+          '00000000 00000001 00000000 00000000 00000000'
+        ),
+        hexBlock(
+          ENHANCED_PACKET,
+          '00000000 00000001 00000000 00000000 00000000'
+        ),
+        hexBlock(
+          ENHANCED_PACKET,
+          '00000001 00000001 00000000 00000000 00000000'
+        ),
       ]) {
         reader.bytes(await buf);
       }

@@ -146,6 +146,7 @@ export interface CustomBlock {
 }
 
 // Needed before node 25.0.0.
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
 export class ErrorEventPolyfill extends Event implements ErrorEvent {
   #eventInit;
 
@@ -175,6 +176,7 @@ export class ErrorEventPolyfill extends Event implements ErrorEvent {
   }
 }
 
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
 const LocalErrorEvent = globalThis.ErrorEvent ?? ErrorEventPolyfill;
 
 export {

@@ -102,9 +102,9 @@ export interface ParseEvents {
 export type ParseEventsDetail<K extends keyof ParseEvents> =
   ParseEvents[K] extends CustomEvent<infer T> ? T :
     ParseEvents[K] extends ErrorEvent ? any :
-      // Only for the close event
-      // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
-      void;
+    // Only for the close event
+    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+    void;
 
 export interface ParserOptions {
   /** If true, don't allow old PCAP format. */
@@ -437,7 +437,10 @@ export class PCAPNGParser
         throw er;
       }
       const {
-        timestampHigh, timestampLow, capturedPacketLength, originalPacketLength,
+        timestampHigh,
+        timestampLow,
+        capturedPacketLength,
+        originalPacketLength,
       } = await this.#dv.struct(blocks.pcapPacketFormat);
 
       const data = await this.#dv.bytes(capturedPacketLength);
@@ -628,7 +631,9 @@ export class PCAPNGParser
             const {timestampHigh, timestampLow} =
               block.data.struct(blocks.timestampFormat);
             opt.date = this.#timestamp(
-              timestampHigh, timestampLow, interfaceId as number
+              timestampHigh,
+              timestampLow,
+              interfaceId as number
             );
             break;
           }
