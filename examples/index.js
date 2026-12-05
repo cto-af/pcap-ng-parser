@@ -7,7 +7,7 @@
 
 import {Buffer} from 'node:buffer';
 import EtherFrame from 'ether-frame';
-import {PCAPNGParser} from '../lib/index.mjs';
+import {PCAPNGParser} from '../lib/index.js';
 import {Readable} from 'node:stream';
 import fs from 'node:fs';
 

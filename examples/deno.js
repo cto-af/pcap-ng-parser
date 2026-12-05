@@ -1,5 +1,5 @@
 #!/usr/bin/env -S deno --allow-read
-import {PCAPNGParser} from '../lib/index.mjs';
+import {PCAPNGParser} from '../lib/index.js';
 const pcapNgParser = new PCAPNGParser();
 
 pcapNgParser
