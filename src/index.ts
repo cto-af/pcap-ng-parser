@@ -723,7 +723,9 @@ export class PCAPNGParser
       throw new Error('No interface for simple packet');
     }
     const originalPacketLength = block.data.u32();
-    const len = Math.min(originalPacketLength, int.snapLen);
+    const len = int.snapLen === 0 ?
+      originalPacketLength :
+      Math.min(originalPacketLength, int.snapLen);
     const data = block.data.bytes(len);
 
     const pkt: Packet = {

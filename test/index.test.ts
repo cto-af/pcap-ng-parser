@@ -251,6 +251,22 @@ A1B2C3D4 0002 0004 00000000 00000000 0000FFFF 0000FFFF`, {}, {
       });
     });
 
+    it('handles simple packets with zero snap length', async () => {
+      await parseBytes(`
+0A0D0D0A 0000001C 1A2B3C4D 0001 0000 FFFFFFFFFFFFFFFF 0000001C
+00000001 00000014 0001 0000 00000000 00000014
+00000003 00000014 00000003 01020300 00000014`, {
+        count: 1,
+        interfaceTests(i) {
+          assert.equal(i.snapLen, 0);
+        },
+        dataTests(p) {
+          assert.equal(p.originalPacketLength, 3);
+          assert.deepEqual(p.data, hexToU8('010203'));
+        },
+      });
+    });
+
     it('handles empty simple packets', async () => {
       await parseBytes(`
 0A0D0D0A 0000001C 1A2B3C4D 0001 0000 FFFFFFFFFFFFFFFF 0000001C
